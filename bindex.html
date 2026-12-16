@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<title>생태적 글쓰기 공간</title>
+<style>
+:root{--ink:#283c31;--muted:#687269;--green:#2f684b;--paper:#f8f6ee;--white:#fffefa;--line:#e1e5db;--shadow:0 6px 22px #354b3010}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #c49b48;outline-offset:4px}button{border:0;color:inherit}button:disabled{cursor:default;opacity:.45}a{color:inherit}.shell{max-width:1110px;margin:0 auto;padding:0 28px}
+header{background:#fffefa;border-bottom:1px solid #e6e5da;position:sticky;top:0;z-index:5}.nav{height:77px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:800;letter-spacing:-.8px;text-decoration:none;background:none;padding:0}.brand-mark{display:grid;place-items:center;width:39px;height:39px;background:#e1edd9;border-radius:14px;font-size:23px}.nav-links{display:flex;align-items:center;gap:8px}.nav-btn{background:transparent;border-radius:10px;padding:10px 15px;font-weight:700;color:#647063;font-size:14px;white-space:nowrap}.nav-btn.current{background:#e8f0e3;color:var(--green)}.nav-btn:hover{background:#edf2e9}
+main{padding:37px 0 64px}.hero{display:grid;grid-template-columns:1.4fr 1fr;min-height:300px;position:relative;overflow:hidden;border-radius:27px;background:#e9efdd;border:1px solid #dce5d3;padding:36px 40px;align-items:center}.hero-copy{z-index:1;position:relative}.eyebrow{font-size:13px;letter-spacing:.03em;font-weight:800;color:#517150;display:flex;align-items:center;gap:7px}.eyebrow:before{content:"";display:inline-block;width:8px;height:8px;background:#83a876;border-radius:50%}.hero h1{font-size:clamp(29px,4.2vw,47px);line-height:1.29;letter-spacing:-2px; margin:12px 0 14px}.hero p{font-size:16px;color:#526452;margin:0 0 24px}.main-btn{background:var(--green);color:white;padding:13px 23px;border-radius:12px;font-weight:750;box-shadow:0 4px 10px #2f684b25;transition:.2s;display:inline-flex;align-items:center;gap:15px}.main-btn:hover{background:#25543c;transform:translateY(-2px)}.hero-art{position:relative;height:245px;isolation:isolate}.sun{position:absolute;width:218px;height:218px;background:#f6d994;border-radius:50%;right:24px;top:1px;opacity:.9}.notebook-illustration{position:absolute;top:49px;right:25px; width:219px;height:167px;background:#fffdf4;transform:rotate(-11deg);border-radius:6px 14px 14px 6px;box-shadow:9px 13px 0 #91aa83,12px 18px 24px #3f674125;padding:20px 20px 20px 30px;border-left:8px solid #cfdbbb}.notebook-illustration:before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:#ced9cc}.paper-lines{height:100%;background:repeating-linear-gradient(to bottom,transparent 0 18px,#e7e8dc 18px 19px);position:relative}.paper-lines span{position:absolute;font-size:35px;left:12px;top:6px;transform:rotate(7deg)}.paper-lines b{position:absolute;left:14px;top:63px;font-family:serif;font-size:15px;color:#647e5c;line-height:1.9;transform:rotate(-2deg)}.pencil{position:absolute;width:175px;height:16px;background:#e4a455;right:-1px;top:144px;transform:rotate(-39deg);border-radius:4px;box-shadow:2px 4px 0 #b6783b44;background:linear-gradient(to bottom,#f4bd6e 0 35%,#e7a14b 35% 73%,#bb7938 73%);z-index:1}.pencil:before{content:"";position:absolute;left:-23px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:23px solid #e8c79a}.pencil:after{content:"";position:absolute;right:0;width:23px;height:100%;background:#d89186;border-left:6px solid #b9ae9c;border-radius:0 4px 4px 0}.leaf{position:absolute;width:65px;height:34px;background:#799b71;border-radius:0 100% 0 100%;transform:rotate(-30deg);z-index:-1}.leaf.a{right:233px;top:69px}.leaf.b{right:249px;top:125px;transform:rotate(20deg);background:#a4b787}.leaf.c{right:4px;top:200px;transform:rotate(100deg);background:#91ac80}.little-star{position:absolute;right:9px;top:21px;color:#fffdf4;font-size:33px}.little-star.two{right:238px;top:8px;font-size:24px;color:#99ab7f}
+.section{margin-top:37px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section-head h2{font-size:25px;line-height:1.3;margin:0 0 4px;letter-spacing:-.7px}.section-head p{font-size:14px;color:var(--muted);margin:0}.progress{font-size:13px;white-space:nowrap;color:#426a4a;background:#e9efdf;border-radius:999px;padding:7px 13px;font-weight:750}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid #dddcd1;padding:8px 17px;border-radius:999px;background:#fffefa;font-size:14px;color:#5c675b;font-weight:700}.filter.active{background:#344d3c;border-color:#344d3c;color:white}.filter:hover:not(.active){background:#f0f2e9}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.activity{background:var(--white);border:1px solid #e5e4d9;border-radius:19px;min-height:229px;text-align:left;padding:0;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.activity:hover{transform:translateY(-4px);box-shadow:0 10px 25px #4352381a}.card-top{height:82px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;overflow:hidden;position:relative}.card-top:after{content:"";width:100px;height:100px;border:2px solid #ffffff75;border-radius:50%;position:absolute;right:43px;top:-42px;pointer-events:none}.observe{background:#dfeddd}.express{background:#fae8c3}.structure{background:#e4e8f4}.cat{position:relative;z-index:1;font-size:12px;font-weight:800;letter-spacing:.02em}.observe .cat{color:#406747}.express .cat{color:#835f2e}.structure .cat{color:#59668c}.card-icon{font-size:43px;line-height:1;transform:rotate(-6deg);z-index:1}.card-body{padding:17px 20px 16px;display:flex;flex:1;flex-direction:column;width:100%}.card-title{margin:0 0 5px;font-size:21px;letter-spacing:-.8px;font-weight:800;line-height:1.35}.card-description{margin:0;color:#626c60;font-size:14px;line-height:1.6}.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;font-size:13px;color:#687467}.card-go{font-weight:800;color:var(--green);white-space:nowrap}.completed{color:#426848}.hint-strip{margin-top:25px;padding:17px 23px;border-radius:15px;display:flex;align-items:center;gap:13px;background:#f3edda;color:#6e5f42;font-size:14px}.hint-strip span{font-size:23px}
+footer{border-top:1px solid #e6e5dc;text-align:center;color:#7c8275;padding:23px;font-size:13px}
+[hidden]{display:none!important}.notebook-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:4px 0 21px}.notebook-head h1{font-size:30px;letter-spacing:-1px;margin:0}.notebook-head p{color:var(--muted);margin:5px 0 0;font-size:14px}.empty{background:var(--white);border:1px solid var(--line);border-radius:20px;text-align:center;padding:49px 22px}.empty span{font-size:42px}.empty h2{font-size:22px;margin:9px 0}.empty p{color:var(--muted);margin:0 0 21px}.entry{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:13px;box-shadow:var(--shadow)}.entry-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.entry h2{font-size:20px;margin:0 0 4px}.entry time{font-size:12px;color:var(--muted)}.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 18px;word-break:normal}.entry-actions{display:flex;gap:8px}.small-btn{padding:7px 12px;background:#e9eee4;color:var(--green);border-radius:9px;font-weight:700;font-size:13px}.small-btn.danger{background:#f7eee8;color:#8f5546}.secondary-btn{background:#fffefa;border:1px solid #d7ddcf;border-radius:11px;padding:11px 15px;font-weight:700;color:#496044;white-space:nowrap}
+dialog{border:none;border-radius:24px;padding:0;width:min(690px,calc(100% - 28px));max-height:91dvh;background:var(--white);color:var(--ink);box-shadow:0 18px 75px #23372b55;overflow:auto}dialog::backdrop{background:#203b2c70;backdrop-filter:blur(3px)}.dialog-head{position:relative;padding:26px 29px 21px;border-radius:24px 24px 0 0}.dialog-head .cat{font-size:14px}.dialog-head h2{font-size:28px;line-height:1.35;letter-spacing:-1px;margin:7px 44px 0 0}.close{position:absolute;right:18px;top:18px;border-radius:50%;height:40px;width:40px;font-size:22px;background:#fffefa9c;line-height:1;display:grid;place-items:center}.dialog-body{padding:23px 28px 28px}.prompt{margin:0 0 20px;font-size:17px;font-weight:700}.steps{list-style:none;margin:0 0 17px;padding:0;display:grid;gap:9px}.steps li{display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border-radius:11px;background:#f4f5ef;font-size:14px}.steps .num{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:#dce8d7;color:#426a4a;font-weight:800;font-size:13px}.steps strong{display:block}.steps p{margin:2px 0 0;color:#526351}.example{background:#fff5dd;border-radius:11px;padding:11px 14px;margin:0 0 19px;color:#665335;font-size:14px}.example summary{cursor:pointer;font-weight:750}.example p{white-space:pre-wrap; margin:8px 0 0}.write-label{display:block;font-weight:800;font-size:17px;margin:14px 0 7px}.write-box{width:100%;border:1px solid #cbd7c6;border-radius:13px;background:#fff;min-height:139px;padding:14px;resize:vertical;line-height:1.8;color:var(--ink);font-size:16px}.write-box::placeholder{color:#969e92}.write-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin:4px 0 19px}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;align-items:center}.status{font-size:13px;color:#a54d36;margin:8px 0 0}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:#344d3c;color:white;padding:12px 21px;border-radius:999px;box-shadow:0 6px 16px #263c3150;max-width:90%;width:max-content;font-size:14px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.hero{padding:29px;grid-template-columns:1.2fr 1fr}.hero-art{transform:scale(.88);transform-origin:right center}.hero h1{font-size:35px}}
+@media(max-width:580px){.shell{padding:0 16px}.nav{height:64px;gap:6px}.brand{font-size:15px;gap:6px;letter-spacing:-.5px}.brand-mark{width:30px;height:30px;border-radius:10px;font-size:19px}.nav-links{gap:1px}.nav-btn{font-size:12px;padding:8px 9px}.nav-btn .nav-icon{display:none}main{padding:19px 0 35px}.hero{padding:24px 22px;min-height:0;display:block;border-radius:21px}.hero h1{font-size:32px;letter-spacing:-1.4px;margin:9px 0 12px}.hero p{font-size:14px;margin-bottom:18px}.hero-art{position:absolute;right:-32px;top:3px;transform:scale(.46);transform-origin:right top;width:290px;opacity:.83}.hero-copy{max-width:100%}.hero h1,.hero p{position:relative}.hero .eyebrow{margin-right:80px}.hero h1{max-width:275px}.hero p{max-width:270px}.hero-art{top:5px;right:-5px;opacity:.5}.main-btn{font-size:14px;padding:11px 16px}.section{margin-top:27px}.section-head{align-items:center;margin-bottom:13px;gap:6px}.section-head h2{font-size:22px}.section-head p{font-size:13px}.progress{font-size:11px;padding:5px 8px}.filters{gap:6px;margin-bottom:14px}.filter{padding:7px 12px;font-size:13px}.cards{grid-template-columns:1fr;gap:12px}.activity{min-height:0;display:grid;grid-template-columns:88px 1fr;border-radius:15px}.card-top{height:100%;min-height:132px;flex-direction:column;justify-content:center;gap:9px;padding:0 5px}.card-top:after{right:-58px;top:-45px}.card-icon{font-size:38px;order:-1}.cat{font-size:11px}.card-body{padding:15px 16px 13px}.card-title{font-size:19px}.card-description{font-size:13px}.card-footer{padding-top:9px;font-size:12px}.hint-strip{padding:13px 15px;line-height:1.55;font-size:13px;margin-top:17px}.notebook-head{align-items:flex-start}.notebook-head h1{font-size:26px}.notebook-head p{font-size:13px}.secondary-btn{font-size:13px;padding:10px}.dialog-head{padding:20px}.dialog-head h2{font-size:24px}.dialog-body{padding:18px}.dialog-actions .main-btn{flex:1;justify-content:center}.write-meta{font-size:11px}.entry{padding:17px}.entry-top{display:block}}
+@media(max-width:370px){.shell{padding-left:12px;padding-right:12px}.brand{font-size:13px}.brand-mark{width:26px;height:26px;font-size:16px}.nav-btn{font-size:11px;padding:7px 6px}.hero h1{font-size:28px}.hero-art{transform:scale(.36);right:0}.filter{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* 글을 쓰기 전 가볍게 즐기는 10초 발견 놀이 */
+.hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.hero .quick-link{background:transparent;color:#416347;font-size:14px;font-weight:750;padding:11px 3px;text-decoration:underline;text-underline-offset:4px}
+.seed-head{background:#e7efdc}.seed-body{padding:24px 28px 28px}.seed-intro{font-size:16px;margin:0 0 18px;color:#53694e}.seed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.seed-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:144px;border:2px solid transparent;border-radius:19px;padding:16px 5px;font-size:14px;font-weight:800;transition:transform .18s,box-shadow .18s;box-shadow:0 5px 0 #65744b18}.seed-choice:nth-child(1){background:#e3eed9;color:#4f7049}.seed-choice:nth-child(2){background:#f9e8bf;color:#825b30}.seed-choice:nth-child(3){background:#e7e6f2;color:#66577e}.seed-choice:hover{transform:translateY(-4px);box-shadow:0 9px 0 #65744b18;border-color:#94a77c}.seed-choice:active{transform:translateY(2px)}.seed-symbol{font-size:46px;line-height:1;filter:drop-shadow(0 3px 1px #3a493019)}.seed-result{margin:0 0 19px;padding:24px 18px;border:1px solid #d8e2d1;border-radius:18px;text-align:center;background:#f1f5e9;animation:seed-pop .35s ease both}.seed-result .result-icon{display:block;font-size:55px;line-height:1.2;margin:4px 0 9px}.seed-result h3{font-size:24px;letter-spacing:-.8px;line-height:1.4;margin:0 0 10px}.seed-result p{font-size:15px;color:#56704d;margin:0}.seed-result .seed-label{font-size:13px;font-weight:800;color:#56704d}.seed-result-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.seed-result-actions .main-btn{justify-content:center}.seed-skip{font-size:13px;color:#788274;text-align:center;margin:18px 0 0}
+@keyframes seed-pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@media(prefers-reduced-motion:reduce){.seed-result{animation:none}}
+@media(max-width:580px){.hero-actions{gap:7px}.hero .quick-link{font-size:12px;padding:8px 2px}.seed-body{padding:20px 18px}.seed-grid{gap:8px}.seed-choice{min-height:113px;border-radius:15px;font-size:12px;padding:12px 3px}.seed-symbol{font-size:36px}.seed-result{padding:20px 13px}.seed-result h3{font-size:21px}.seed-result p{font-size:14px}.seed-result-actions{flex-wrap:nowrap}.seed-result-actions .main-btn{flex:1;gap:6px;padding:11px 9px}.seed-result-actions .secondary-btn{padding:11px 10px}}
+
+
+/* 손바닥만 한 세상: 응시의 범위와 깊이를 선택하는 질문 탐험 */
+.notice-picker{background:#f2f6ec;border:1px solid #dce6d4;border-radius:15px;padding:15px;margin-bottom:17px}
+.notice-picker label{display:block;font-size:14px;font-weight:800;margin-bottom:8px;color:#416447}
+.notice-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.notice-select{flex:1;min-width:175px;border:1px solid #c9d8c1;background:#fffefa;color:#304b36;border-radius:10px;padding:10px;font:inherit;font-size:14px}
+.notice-select:focus-visible{outline:3px solid #c49b48;outline-offset:3px}
+.notice-next{background:#dce8d4;color:#3e6241;border-radius:10px;padding:10px 13px;font-weight:750;font-size:14px;white-space:nowrap}
+.notice-meta{font-size:12px;color:#5d705b;margin:8px 0 0}
+.notice-question{border-left:4px solid #8ba87d;background:#f4f6ec;padding:13px 15px;border-radius:0 11px 11px 0;line-height:1.65}
+@media(max-width:580px){.notice-picker{padding:12px}.notice-select{min-width:145px;padding:9px 6px;font-size:13px}.notice-next{font-size:13px;padding:9px 8px}.notice-question{font-size:16px}}
+
+/* 소리 탐험: 실제 공간에서 듣고 방향을 포착하는 레이더 */
+.sound-game{border:1px solid #d7e3d5;border-radius:16px;padding:16px;margin-bottom:18px;background:#f3f6ee}
+.sound-mission{background:#e3eddc;border:1px solid #d1dfc7;border-radius:13px;padding:14px;margin-bottom:15px}
+.sound-mission-top,.sound-map-top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.sound-mission-top span{font-size:13px;color:#45664a;font-weight:800}.sound-question{font-size:22px;line-height:1.4;letter-spacing:-.55px;margin:10px 0 0;color:#304b36}.sound-clue{font-size:14px;color:#52694e;margin:7px 0 0}.sound-shuffle{padding:8px 12px;background:#fffefa;border:1px solid #c9dac0;border-radius:10px;color:#426544;font-weight:800;font-size:13px;white-space:nowrap}.sound-map-top strong{font-size:16px}.sound-count{font-size:13px;font-weight:750;color:#426544}.sound-name{width:100%;margin:10px 0;border:1px solid #ccd9c5;border-radius:10px;background:white;padding:10px 12px;color:#283c31}
+.sound-radar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:radial-gradient(circle at center,#d5e5cb 0%,#eef3e8 62%,#f5f7ef 100%);border:1px solid #d6e2d0;border-radius:17px;padding:10px}.sound-cell{position:relative;min-height:64px;border:1px solid #d3dfcb;border-radius:12px;font-size:13px;font-weight:750;background:#fffefa;color:#4b6548;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;transition:background .15s,transform .15s}.sound-cell:hover{background:#e6efdf}.sound-cell:active{transform:scale(.96)}.sound-cell .dir-icon{font-size:18px;line-height:1}.sound-cell.center{background:#e4eedb;border-color:#b8cbae}.sound-cell.has-sound{background:#d8e8c9;border-color:#9ebd91}.sound-bubble{position:absolute;right:5px;top:5px;background:#3e6a4b;color:#fff;border-radius:999px;min-width:18px;padding:0 4px;font-size:11px;line-height:18px}.sound-captured{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.sound-tag{background:#e1ecd9;color:#375c40;border-radius:999px;padding:4px 10px;font-size:12px;max-width:100%;overflow-wrap:anywhere}.sound-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#5b6b57}.sound-tools button{white-space:nowrap}.sound-direction-note{font-size:13px;color:#596b55;margin:7px 0 0}.sound-found{animation:ping .3s ease}
+@keyframes ping{50%{transform:scale(.95);background:#cadfb7}}
+@media(max-width:580px){.sound-game{padding:12px}.sound-mission{padding:12px}.sound-question{font-size:20px}.sound-radar{padding:7px;gap:6px}.sound-cell{min-height:61px;font-size:12px}.sound-map-top strong{font-size:15px}.sound-name{font-size:14px}.sound-tools{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.sound-found{animation:none}}
+
+/* 일상의 작은 모험: 따뜻한 종이 질감과 수집 노트 */
+:root{--paper:#fbf7ec;--green:#416c51;--ink:#303e34;--white:#fffdf7;--muted:#6a7465;--line:#e4dfcf}
+body{background-color:var(--paper);background-image:radial-gradient(#8c826012 .7px,transparent .7px);background-size:13px 13px}
+header{background:#fffdf7ed;backdrop-filter:blur(10px)}.brand-mark{background:#f7dfa4;border-radius:50% 50% 45% 50%;transform:rotate(-8deg)}.brand-mark{box-shadow:0 2px 0 #d3ad61}
+.wonder-hero{position:relative;display:grid;grid-template-columns:1.22fr 1fr;gap:32px;align-items:center;min-height:310px;padding:34px 37px;background:linear-gradient(115deg,#f9ecc6 0,#f9ecc6 42%,#e6ecd4 100%);border:1px solid #eee2bc;border-radius:28px;overflow:hidden}.wonder-hero:before{content:"";position:absolute;width:310px;height:310px;right:-145px;top:-161px;border-radius:50%;background:#f3d38790}.wonder-hero h1{font-weight:850;letter-spacing:-2.3px;font-size:clamp(32px,4vw,47px);line-height:1.3;margin:12px 0 13px}.wonder-hero h1 em{font-style:normal;color:#527d56;position:relative;white-space:nowrap;display:inline-block;z-index:0}.wonder-hero h1 em:after{content:"";position:absolute;height:8px;border-radius:50%;bottom:4px;left:1px;right:-4px;background:#e9c56b;z-index:-1}.wonder-hero p{color:#645f46}.wonder-hero .eyebrow{color:#78633e}.lens-window{z-index:1;position:relative;display:flex;flex-direction:column;background:#fffdf4;border:1px solid #e9dec4;border-radius:18px;box-shadow:5px 6px 0 #aaad8845;padding:18px;transform:rotate(1deg)}.lens-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#756346;font-size:13px;font-weight:800}.lens-switch{background:#f5edda;color:#745b34;border-radius:999px;font-size:12px;font-weight:800;padding:7px 10px;white-space:nowrap}.lens-switch:hover{background:#f1dfa9}.lens-main{display:flex;gap:20px;align-items:center;margin:17px 0;min-height:118px}.magnifier{flex:0 0 86px;width:86px;height:86px;position:relative;border:7px solid #74946c;border-radius:50%;background:#e5ecd6;box-shadow:0 4px 0 #4f735d55;display:grid;place-items:center;transform:rotate(-7deg);margin:0 6px 10px 2px}.magnifier:before{content:"";position:absolute;top:10px;left:10px;width:19px;height:7px;transform:rotate(-32deg);background:#fffdf9b0;border-radius:8px}.magnifier:after{content:"";position:absolute;height:16px;width:47px;background:#74946c;box-shadow:0 3px 0 #4f735d55;border-radius:7px;top:67px;left:58px;transform:rotate(46deg);transform-origin:left center}.magnifier span{font-size:42px;line-height:1;position:relative;z-index:1}.lens-content{min-width:0;flex:1}.lens-content h2{font-size:23px;line-height:1.3;margin:0 0 7px;letter-spacing:-.55px}.lens-content p{font-size:14px;line-height:1.6;margin:0;color:#6c6c58}.lens-start{width:100%;background:#e4edda;padding:10px 13px;border-radius:10px;text-align:left;display:flex;justify-content:space-between;color:#355a42;font-weight:800;font-size:15px}.lens-start:hover{background:#d7e8c9}.lens-window.flash .magnifier{animation:peek .38s ease}@keyframes peek{0%{transform:scale(.85) rotate(-14deg)}65%{transform:scale(1.08) rotate(1deg)}100%{transform:scale(1) rotate(-7deg)}}
+.section-head h2{letter-spacing:-1px}.activity{border-radius:12px 23px 16px 20px;background:#fffdf7;border:1px solid #e8e1d0;box-shadow:3px 4px 0 #b3a68a23;transition:transform .18s,box-shadow .18s}.activity:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:5px 8px 0 #b3a68a26}.card-top{height:99px;border-bottom:1px dashed #fff8}.card-top:after{width:110px;height:110px;top:-26px;right:18px;background:#ffffff24;border:0}.activity[data-activity="notice"] .card-top{background:#dfeacb}.activity[data-activity="sound"] .card-top{background:#cfe8e0}.activity[data-activity="compare"] .card-top{background:#f6dfac}.activity[data-activity="voice"] .card-top{background:#f3d6c9}.activity[data-activity="sequence"] .card-top{background:#e1dcf0}.activity[data-activity="why"] .card-top{background:#dce6f0}.card-icon{font-size:49px;filter:drop-shadow(1px 3px 0 #4a503520);transform:rotate(-9deg)}.card-title{font-size:21px}.card-go{color:#417455}.card-footer{padding-top:16px}.filter{border-color:#e7dfcc}.filter.active{background:#4a6d50;border-color:#4a6d50}
+.sticker-pocket{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-top:24px;padding:16px 20px;border:1px dashed #d9c6a0;background:#faf0d9;border-radius:17px}.sticker-pocket h3{font-size:17px;line-height:1.3;margin:0 0 3px}.sticker-pocket p{font-size:13px;color:#8a7551;margin:0}.sticker-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.discovery-sticker{width:39px;height:39px;background:#fffdfa;border:1px solid #ded4b8;border-radius:50%;display:grid;place-items:center;box-shadow:1px 2px 0 #c1ad8240;font-size:25px;transform:rotate(-4deg)}.discovery-sticker:nth-child(even){transform:rotate(7deg)}.sticker-empty{font-size:22px}.lens-reminder{padding:11px 14px;background:#f8edcc;border:1px solid #ebd9a7;border-radius:12px;margin:0 0 17px;font-size:14px;color:#69542e;line-height:1.55}
+@media(max-width:850px){.wonder-hero{padding:28px;gap:20px}.lens-main{gap:17px}.magnifier{width:75px;height:75px;flex-basis:75px}.magnifier span{font-size:36px}.magnifier:after{top:59px;left:49px;width:39px;height:14px}.lens-content h2{font-size:21px}.wonder-hero h1{font-size:36px}}
+@media(max-width:580px){.wonder-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:23px 19px;gap:19px;border-radius:23px}.wonder-hero h1{font-size:32px;max-width:none;letter-spacing:-1.45px}.wonder-hero p{font-size:14px;max-width:none}.hero-copy .eyebrow{margin:0}.lens-window{transform:none;padding:15px}.lens-main{min-height:96px;gap:16px;margin:12px 0}.magnifier{width:64px;height:64px;flex-basis:64px;border-width:5px}.magnifier span{font-size:31px}.magnifier:after{top:50px;left:45px;width:32px;height:12px}.lens-content h2{font-size:20px}.lens-content p{font-size:13px}.lens-start{font-size:14px}.lens-top{font-size:12px}.card-top{height:100%;min-height:132px}.card-icon{font-size:40px}.card-title{font-size:19px}.sticker-pocket{padding:15px;gap:12px;align-items:flex-start;flex-direction:column}.sticker-row{justify-content:flex-start}.sticker-pocket p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.lens-window.flash .magnifier{animation:none}}
+
+</style>
+</head>
+<body>
+<header><div class="shell nav">
+<button class="brand" id="brand"><span class="brand-mark" aria-hidden="true">🌱</span>생태적 글쓰기 공간</button>
+<nav class="nav-links" aria-label="주 메뉴"><button class="nav-btn current" id="homeTab" aria-current="page">활동 카드</button><button class="nav-btn" id="journalTab">내 글 모음</button></nav>
+</div></header>
+<main class="shell">
+<section id="home">
+<div class="hero wonder-hero">
+<div class="hero-copy"><div class="eyebrow">하루 5분 · 일상 탐험</div><h1>오늘은 세상을<br><em>조금 다르게</em> 볼까?</h1><p>늘 지나치던 길에도 처음 보는 세상이 숨어 있어.<br>작은 의문 하나를 가지고 탐험을 떠나 보자!</p>
+<div class="hero-actions"><button class="main-btn" id="seedPlay">🌰 비밀 씨앗 뽑기 <span aria-hidden="true">→</span></button><button class="quick-link" id="daily">바로 글쓰기</button></div>
+</div>
+<div class="lens-window" id="lensWindow">
+<div class="lens-top"><span>오늘의 발견 렌즈</span><button class="lens-switch" id="lensSwitch" aria-label="다른 발견 렌즈 뽑기">↻ 다른 렌즈</button></div>
+<div class="lens-main" aria-live="polite"><div class="magnifier" aria-hidden="true"><span id="lensIcon">🐜</span></div><div class="lens-content"><h2 id="lensTitle">개미의 눈</h2><p id="lensQuestion"></p></div></div>
+<button class="lens-start" id="lensStart">이 눈으로 바라보기 <span aria-hidden="true">→</span></button>
+</div>
+</div>
+<section class="section" aria-labelledby="cardHeading"><div class="section-head"><div><h2 id="cardHeading">마음이 이끄는 곳으로</h2><p>한 가지 탐험을 골라 오늘만의 발견을 남겨 봐.</p></div><span class="progress" id="progress">🌱 오늘 0편</span></div>
+<div class="filters" id="filters" aria-label="활동 종류"><button class="filter active" data-filter="all" aria-pressed="true">모두</button><button class="filter" data-filter="observe" aria-pressed="false">응시하기</button><button class="filter" data-filter="express" aria-pressed="false">표현하기</button><button class="filter" data-filter="structure" aria-pressed="false">글의 구조</button></div>
+<div class="cards" id="cards"></div>
+<div class="sticker-pocket"><div><h3>나의 발견 주머니</h3><p id="stickerMessage">발견을 글로 남기면 작은 스티커가 생겨.</p></div><div class="sticker-row" id="stickerRow" aria-label="발견 스티커"></div></div>
+<div class="hint-strip"><span aria-hidden="true">💛</span><div><strong>잘 쓰려고 애쓰지 않아도 괜찮아.</strong> 한 문장이라도 네가 발견하고 느낀 것이라면 충분해.</div></div>
+</section></section>
+<section id="journal" hidden>
+<div class="notebook-head"><div><h1>내 글 모음</h1><p>나의 작은 발견을 모아 놓은 공간이야.</p></div><button class="secondary-btn" id="exportBtn">글 내려받기</button></div>
+<div id="entries"></div>
+<p style="color:var(--muted);font-size:13px">글은 이 기기의 브라우저에만 저장돼. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 내려받아 보관해 줘.</p>
+</section>
+</main>
+<footer>생태적 글쓰기 공간 · 나와 세상을 잇는 글쓰기</footer>
+
+<dialog id="seedDialog" aria-labelledby="seedTitle">
+  <div class="dialog-head seed-head"><span class="cat" style="color:#50714c">10초 발견 놀이</span><h2 id="seedTitle">🌱 비밀 씨앗 뽑기</h2><button class="close" id="closeSeed" aria-label="놀이 닫기">×</button></div>
+  <div class="seed-body">
+    <div id="seedPick">
+      <p class="seed-intro">어떤 발견이 숨어 있을까? 마음에 드는 씨앗 하나를 눌러 봐!</p>
+      <div class="seed-grid" aria-label="비밀 씨앗 고르기">
+        <button class="seed-choice" data-seed="0" aria-label="초록 씨앗 뽑기"><span class="seed-symbol" aria-hidden="true">🌰</span>초록 씨앗</button>
+        <button class="seed-choice" data-seed="1" aria-label="햇살 씨앗 뽑기"><span class="seed-symbol" aria-hidden="true">🌰</span>햇살 씨앗</button>
+        <button class="seed-choice" data-seed="2" aria-label="구름 씨앗 뽑기"><span class="seed-symbol" aria-hidden="true">🌰</span>구름 씨앗</button>
+      </div>
+      <p class="seed-skip">정답은 없어. 그냥 10초 동안 작은 발견을 해 보자.</p>
+    </div>
+    <div id="seedReveal" hidden>
+      <div class="seed-result" aria-live="polite">
+        <span class="seed-label">네게 찾아온 발견 미션</span>
+        <span id="seedIcon" class="result-icon" aria-hidden="true"></span>
+        <h3 id="seedMission"></h3>
+        <p id="seedTip"></p>
+      </div>
+      <div class="seed-result-actions"><button class="secondary-btn" id="seedAgain">다시 뽑기</button><button class="main-btn" id="seedStart">이 발견으로 글쓰기 →</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="activityDialog" aria-labelledby="dialogTitle">
+<div id="dialogHead" class="dialog-head"><span class="cat" id="dialogCat"></span><h2 id="dialogTitle"></h2><button class="close" id="closeDialog" aria-label="활동 닫기">×</button></div>
+<div class="dialog-body">
+<div id="lensReminder" class="lens-reminder" hidden></div>
+<div class="notice-picker" id="noticePicker" hidden>
+<label for="noticeTopic">오늘은 무엇에 눈길을 줄까?</label>
+<div class="notice-controls"><select class="notice-select" id="noticeTopic" aria-label="응시할 대상과 관점"></select><button type="button" id="noticeNext" class="notice-next">다른 질문 ↻</button></div>
+<p class="notice-meta" id="noticeMeta" aria-live="polite"></p>
+</div>
+
+<div id="soundGame" class="sound-game" hidden>
+  <div class="sound-mission">
+    <div class="sound-mission-top"><span>🎧 랜덤 소리 탐험 미션</span><button type="button" class="sound-shuffle" id="soundNext">새 질문 뽑기 ↻</button></div>
+    <h3 class="sound-question" id="soundQuestion" aria-live="polite"></h3>
+    <p class="sound-clue" id="soundClue"></p>
+  </div>
+  <div class="sound-map-top"><strong>🔍 소리 포착 지도</strong><span class="sound-count" id="soundCount" aria-live="polite">0개 포착</span></div>
+  <p class="sound-direction-note">제자리에서 고개를 돌려 살펴봐. 들린 소리의 방향을 눌러 지도에 표시해 보자.</p>
+  <label for="soundName" class="notice-meta">어떤 소리였니? (이름을 적어도 좋아)</label>
+  <input type="text" maxlength="30" id="soundName" class="sound-name" placeholder="예: 바스락, 새소리, 발걸음">
+  <div id="soundRadar" class="sound-radar" aria-label="소리가 들린 방향"></div>
+  <div id="soundCaptured" class="sound-captured" aria-live="polite"></div>
+  <div class="sound-tools"><span>안전한 곳에서 듣고, 들리지 않아도 괜찮아.</span><button type="button" class="small-btn" id="undoSound" disabled>마지막 포착 취소</button></div>
+</div>
+
+<p class="prompt" id="prompt" aria-live="polite"></p><ol class="steps" id="steps"></ol><details class="example" id="exampleBox"><summary>어떻게 써 볼까? 예시 보기</summary><p id="example"></p></details>
+<label class="write-label" for="writing">✏️ 내 글 쓰기</label><textarea id="writing" class="write-box" placeholder="떠오른 생각을 편하게 써 봐."></textarea>
+<div class="write-meta"><span>한 단어로 시작해도 좋아. 네 생각이 중요해.</span><span id="count">0자</span></div>
+<div class="dialog-actions"><button class="secondary-btn" id="cancelBtn">나중에</button><button class="main-btn" id="saveBtn">발견 간직하기 <span aria-hidden="true">✓</span></button></div><p class="status" id="status" role="alert"></p></div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+// 활동을 추가하려면 아래 배열에 같은 형태의 항목을 넣으세요.
+const activities=[
+{id:"notice",cat:"observe",title:"손바닥만 한 세상",icon:"🍃",desc:"매일 보던 것에서 아무도 몰랐던 작은 비밀을 찾아봐.",prompt:"작은 물건이나 자연물 하나를 골라 30초 동안 바라봐. 무엇이 새롭게 보이니?",steps:[["눈으로 살펴보기 · 1분","잎, 돌, 지우개처럼 가까이 있는 것 하나를 골라 색, 모양, 무늬를 찬찬히 보자."],["마음과 이어 보기 · 1분","그것을 보니 어떤 기억이나 느낌이 떠오르니?"],["내 문장 만들기 · 3분","발견한 모습과 마음을 1~3문장으로 써 보자."]],example:"창가에 있던 잎을 자세히 보니 아주 가는 길이 여러 갈래로 뻗어 있었다. 내가 아직 가 보지 못한 길들이 떠올랐다."},
+{id:"sound",cat:"observe",title:"소리의 지도",icon:"🎧",desc:"소리 탐정이 되어 눈에 보이지 않는 소리를 포착해 봐.",prompt:"눈을 잠깐 감고 주변에서 들리는 소리에 귀를 기울여 봐.",steps:[["귀 열기 · 1분","가까운 소리와 멀리서 들리는 소리를 하나씩 찾아보자."],["느낌 찾기 · 1분","어떤 소리가 마음을 편하게 하거나 궁금하게 만들었니?"],["소리와 마음 쓰기 · 3분","들린 소리와 그때 느낀 마음을 함께 써 보자."]],example:"바깥에서 새가 짹짹 울고, 교실에서는 연필이 사각사각 움직였다. 서로 다른 소리인데 오늘은 이상하게 잘 어울렸다."},
+{id:"compare",cat:"express",title:"무엇을 닮았을까?",icon:"☁️",desc:"세상의 엉뚱한 닮은꼴을 수집해 보자.",prompt:"오늘 만난 것 하나를 골라 다른 무엇과 닮았는지 생각해 봐. '~처럼', '~같다'를 사용해 보자.",steps:[["무엇을 표현할까? · 1분","하늘, 나무, 빗방울 또는 친구의 웃음 중 하나를 떠올려 봐."],["닮은 점 찾기 · 1분","색, 모양, 움직임, 느낌이 비슷한 것을 생각해 보자."],["비유로 써 보기 · 3분","'___처럼 ___했다.' 또는 '___은 ___ 같다.'로 표현해 보자."]],example:"바람에 흔들리는 갈대는 작은 손들이 인사하는 것 같았다. 나도 모르게 손을 흔들고 싶어졌다."},
+{id:"voice",cat:"express",title:"나무가 말을 한다면",icon:"🌳",desc:"말이 없는 존재에게 목소리를 선물해 봐.",prompt:"우리 주변의 한 존재가 말을 할 수 있다면 어떤 이야기를 들려줄까?",steps:[["대상 고르기 · 1분","나무, 물웅덩이, 새, 운동장 등 하나를 골라 봐."],["입장 상상하기 · 1분","오늘 그 존재에게 무슨 일이 있었을까? 어떤 말을 하고 싶을까?"],["목소리 빌리기 · 3분","그 대상이 사람처럼 말하거나 느끼는 모습을 써 봐. 마지막에 네 생각도 덧붙여 봐."]],example:"나는 운동장 귀퉁이에 사는 나무야. 오늘은 아이들이 내 그늘에서 웃어서 기뻤어. 나도 나무에게 시원한 그늘을 고맙다고 말하고 싶어."},
+{id:"sequence",cat:"structure",title:"하루를 세 장면으로",icon:"📖",desc:"오늘의 작은 순간들을 세 장면의 영화로 만들어 봐.",prompt:"오늘 겪은 작은 일을 하나 골라 처음 → 그다음 → 마지막 순서로 써 봐.",steps:[["처음 · 1분","언제, 어디에서 무엇을 했니?"],["그다음 · 1분","무엇이 달라졌거나 어떤 일이 일어났니?"],["마지막 · 3분","그 일이 어떻게 끝났고 너에게 어떤 마음이 남았니? 세 장면을 문장으로 이어 보자."]],example:"처음에는 등굣길에 비가 내렸다. 그다음 친구와 우산을 나누어 쓰며 걸었다. 학교에 도착하니 신발은 젖었지만 마음은 따뜻했다."},
+{id:"why",cat:"structure",title:"왜 그럴까? 생각의 길",icon:"🐾",desc:"평범한 하루 속 물음표를 따라 비밀을 추적해 봐.",prompt:"오늘 주변에서 궁금하게 느낀 일이 있었니? 발견 → 질문 → 내 생각의 구조로 써 보자.",steps:[["발견 · 1분","관찰한 사실을 한 문장으로 써 봐."],["질문 · 1분","왜 그런 일이 생겼는지 궁금한 점을 만들어 보자."],["내 생각 · 3분","'나는 ___ 때문이라고 생각해.'처럼 네 추측과 그렇게 생각한 까닭을 적어 봐."]],example:"운동장 한쪽에 작은 풀이 많이 자라 있었다. 왜 다른 곳보다 그곳에 풀이 많을까? 나는 사람들이 덜 밟는 곳이라 풀이 살아가기 쉬웠을 것이라고 생각한다."}
+];
+
+// 응시 질문: 사람과 비인간 존재, 현상, 관계, 시간의 변화
+const noticeGroups=[
+ {id:"people",label:"🤝 나와 사람들"},
+ {id:"living",label:"🌿 다른 생명들"},
+ {id:"things",label:"🪨 사물과 자연 현상"},
+ {id:"relations",label:"🕸️ 서로 이어진 세상"},
+ {id:"time",label:"⏳ 시간과 변화"}
+];
+const noticeQuestions=[
+ {id:"p1",group:"people",q:"오늘 누군가의 평범한 행동에서 새롭게 발견한 것은 무엇일까?",see:"나 또는 주변 사람이 물건을 다루거나, 돕거나, 일하는 모습을 살펴봐. 보인 행동만 떠올려 봐.",feel:"그 모습이 내게 어떤 느낌을 주었니? 그 일이 누구에게 도움이 되었을까?",example:"친구가 떨어진 종이를 주워 쓰레기통에 넣었다. 아무 말 없이 하는 작은 행동이 교실을 깨끗하게 만들었다. 나도 다음에 그렇게 하고 싶다."},
+ {id:"p2",group:"people",q:"오늘 내 몸과 마음은 주변 환경에 어떻게 반응했을까?",see:"교실이나 밖에서 느낀 온도, 소리, 빛, 몸의 움직임을 하나 골라 살펴봐.",feel:"그 환경이 내 몸과 기분에 어떤 영향을 주었니? 무엇이 달라지면 좋을까?",example:"창가에 앉으니 햇빛이 손등에 닿았다. 차가웠던 손이 따뜻해지면서 기분도 조금 풀렸다."},
+ {id:"p3",group:"people",q:"내가 당연하게 여기던 하루 뒤에는 누구의 손길이 있을까?",see:"급식, 책상, 깨끗한 복도처럼 오늘 이용한 것에서 사람의 흔적을 찾아봐.",feel:"누가 어떤 일을 했을까? 그 손길을 발견한 뒤 내 마음은 어떠니?",example:"아침에 복도가 깨끗했다. 우리가 오기 전에 누군가 바닥을 쓸었을 것이다. 평소 그냥 지나갔던 복도가 다르게 느껴졌다."},
+ {id:"l1",group:"living",q:"작은 생명 가까이에서 처음 발견한 모양이나 무늬는 무엇일까?",see:"풀잎이나 나무껍질처럼 가까이 있는 생명을 해치지 않고 살펴봐. 색, 무늬, 크기, 방향을 관찰하자.",feel:"그 모습은 무엇과 닮았니? 그 생명에게 어떤 역할을 할지 궁금한 점은?",example:"풀잎의 가느다란 잎맥이 갈라진 길처럼 보였다. 물이 지나는 길일까 궁금해졌다. 작은 잎을 오래 보고 있으니 신기했다."},
+ {id:"l2",group:"living",q:"작은 생명은 주변 환경과 어떻게 어울려 살아갈까?",see:"새, 곤충, 풀, 이끼 중 하나를 안전한 거리에서 보고 주변의 물, 빛, 흙을 함께 살펴봐.",feel:"그 생명은 그곳에서 무엇을 얻을까? 네가 그 장소에 있을 때와 어떤 점이 같거나 다를까?",example:"이끼가 건물 그늘 아래에 모여 있었다. 그곳은 햇볕이 닿는 바닥보다 촉촉했다. 나도 더운 날에는 그늘을 찾는다."},
+ {id:"l3",group:"living",q:"사람이 아닌 생명의 하루는 나의 하루와 어떻게 다를까?",see:"나무, 새, 반려동물 등 한 존재가 머물거나 움직이는 모습을 관찰하거나 오늘 본 장면을 떠올려 봐.",feel:"그 존재에게 필요한 것은 무엇일까? 직접 본 사실과 네가 상상한 생각을 구별해 보자.",example:"참새가 땅을 톡톡 쪼고 날아갔다. 나는 급식 시간에 밥을 먹지만 참새는 스스로 먹이를 찾아야 할 것 같다."},
+ {id:"n1",group:"things",q:"아주 익숙한 물건을 처음 보는 것처럼 살펴보면 무엇이 보일까?",see:"연필, 가방, 컵 같은 물건 하나를 골라 모양, 재료, 촉감, 작은 흠집을 살펴봐.",feel:"그 물건이 내 생활과 어떤 관계가 있니? 왜 지금의 모습이 되었을까?",example:"내 연필에는 손톱자국과 벗겨진 색이 있었다. 매일 쥐고 쓰던 시간이 눈에 보이는 것 같았다."},
+ {id:"n2",group:"things",q:"자연 현상 하나가 지금 내 주변을 어떻게 바꾸고 있을까?",see:"햇빛, 바람, 물, 그림자 중 하나를 골라 움직임과 주변의 변화를 살펴봐.",feel:"그 변화 때문에 내 행동이나 마음이 달라졌니? 다른 존재에게는 어떤 영향이 있을까?",example:"바람이 운동장의 낙엽을 한쪽으로 밀었다. 내 머리카락도 같은 방향으로 날렸다. 나와 낙엽이 함께 움직이는 듯했다."},
+ {id:"n3",group:"things",q:"아무도 관심을 두지 않는 작은 것은 어떤 이야기를 품고 있을까?",see:"바닥의 돌, 벽의 자국, 종이 조각처럼 지나치던 것 하나를 찾아 자세히 살펴봐.",feel:"왜 그곳에 있게 되었을까? 내가 보지 못했던 시간이나 사건을 상상해 봐.",example:"계단 옆의 작은 돌은 한쪽만 매끄러웠다. 물이 흐르던 곳에서 온 돌일지도 모른다. 평범한 돌에도 지나온 시간이 있는 것 같다."},
+ {id:"r1",group:"relations",q:"겉으로는 서로 다른 두 존재가 어떻게 연결되어 있을까?",see:"나무와 새, 사람과 의자, 흙과 물처럼 가까이 있는 두 존재의 위치나 행동을 살펴봐.",feel:"하나가 없어지면 다른 하나의 모습이나 생활이 어떻게 달라질까?",example:"햇빛이 강해지자 아이들이 나무 그늘로 모였다. 나무가 없다면 운동장 한가운데에서 쉬기 어려울 것이다."},
+ {id:"r2",group:"relations",q:"내가 오늘 한 행동은 주변에 어떤 흔적을 남겼을까?",see:"물을 마시거나, 종이를 쓰거나, 길을 걷는 내 행동 하나를 떠올려 봐.",feel:"그 행동은 사람, 다른 생명, 물건, 장소 중 무엇과 이어져 있을까? 좋은 점과 달라질 점을 생각해 봐.",example:"물을 마신 뒤 컵을 씻었다. 내가 물을 마시는 일에는 컵과 수도, 물이 함께 필요했다. 다음에는 물을 잠그고 씻어야겠다."},
+ {id:"r3",group:"relations",q:"이 장소에서 서로 다른 존재들은 누구와 어떤 공간을 나누고 있을까?",see:"교실 밖, 운동장, 창가처럼 한 장소를 골라 사람과 사람 아닌 존재를 두 가지 이상 찾아봐.",feel:"그곳은 각각에게 어떤 장소일까? 한쪽의 행동이 다른 쪽의 생활에 영향을 줄까?",example:"운동장은 내가 뛰노는 곳이지만 담장 아래 풀에게는 자라는 자리다. 내가 놀면서 그 자리도 기억하면 좋겠다."},
+ {id:"t1",group:"time",q:"어제와 비교해 오늘 달라진 모습은 무엇일까?",see:"같은 장소나 물건을 오늘과 지난번에 보았던 모습과 비교해 봐. 기억이 확실한 것부터 적자.",feel:"왜 달라졌을까? 그 변화는 내 마음이나 다른 존재의 생활에 어떤 의미가 있을까?",example:"지난번엔 화분의 흙이 갈색이었는데 오늘은 물을 줘서 훨씬 검게 보였다. 작은 변화로도 내가 한 일이 보였다."},
+ {id:"t2",group:"time",q:"우리 주변에서 아주 천천히 변하고 있는 것은 무엇일까?",see:"자라는 잎, 닳는 신발, 갈라진 벽, 움직이는 그림자 중 하나의 변화 흔적을 찾아봐.",feel:"앞으로 어떤 모습이 될까? 나는 그 변화를 어떻게 기억하고 싶니?",example:"신발 밑창의 무늬가 예전보다 닳았다. 매일 걸어온 길이 밑창에 쌓인 것 같다."},
+ {id:"t3",group:"time",q:"지금 이 순간의 모습은 조금 뒤에도 그대로일까?",see:"하늘, 그림자, 사람들의 이동처럼 잠깐 사이에 변하는 장면 하나를 바라봐.",feel:"무엇은 달라지고 무엇은 남을까? 시간이 흐르는 것을 느끼니 어떤 마음이 드니?",example:"하늘의 구름이 산 위에서 천천히 움직였다. 아까와 같은 하늘인데 구름 모양은 달랐다. 지금 이 모습을 기억하고 싶다."}
+];
+let activeNotice=null;
+function renderActivitySteps(steps){
+  $("steps").replaceChildren();
+  for(const [i,step] of steps.entries()){const li=document.createElement("li");li.innerHTML='<span class="num">'+(i+1)+'</span><div><strong>'+step[0]+'</strong><p>'+step[1]+'</p></div>';$("steps").append(li)}
+}
+function showNoticeQuestion(id){
+ const q=noticeQuestions.find(x=>x.id===id);if(!q)return;
+ activeNotice=q;$("noticeTopic").value=q.group;
+ const group=noticeQuestions.filter(x=>x.group===q.group);
+ $("noticeMeta").textContent="이 주제의 질문 "+(group.findIndex(x=>x.id===q.id)+1)+" / "+group.length+" · 한 질문만 골라도 충분해.";
+ $("prompt").textContent=q.q;
+ renderActivitySteps([["천천히 살펴보기 · 1분",q.see],["마음과 관계 이어 보기 · 1분",q.feel],["나의 발견 쓰기 · 3분","직접 본 것, 그때의 마음, 떠오른 생각을 네 말로 1~3문장 써 봐."]]);
+ $("example").textContent=q.example;$("exampleBox").open=false;
+}
+// 소리 탐험 미션 30개: 섞어서 한 장씩 뽑고, 한 바퀴 동안 중복 방지
+const soundQuestions=[
+ {
+  "id": "s01",
+  "q": "가장 작은 소리는 어디 숨어 있을까?",
+  "clue": "잠시 멈춰 평소에는 놓치는 작고 희미한 소리를 찾아봐.",
+  "feel": "그동안 알아차리지 못한 이유는 무엇일까?"
+ },
+ {
+  "id": "s02",
+  "q": "내 바로 곁에서 나는 소리는 무엇일까?",
+  "clue": "내 몸, 옷, 책상 주변처럼 가까운 곳을 살펴봐.",
+  "feel": "가까운 소리를 들으니 내 몸이나 마음에 어떤 느낌이 드니?"
+ },
+ {
+  "id": "s03",
+  "q": "가장 먼 곳에서 들리는 소리는 무엇일까?",
+  "clue": "창밖이나 복도처럼 먼 방향으로 귀를 기울여 봐.",
+  "feel": "그 소리 너머에는 어떤 공간이 있을까?"
+ },
+ {
+  "id": "s04",
+  "q": "왼쪽에서 들리는 소리를 찾아라!",
+  "clue": "고개를 왼쪽으로 돌리고 소리의 위치를 짐작해 봐.",
+  "feel": "앞을 보고 있을 때와 다르게 들렸니?"
+ },
+ {
+  "id": "s05",
+  "q": "오른쪽에서 들리는 소리를 찾아라!",
+  "clue": "오른쪽에 눈길과 귀를 주고 잠시 기다려 봐.",
+  "feel": "고개를 돌리니 새롭게 알아차린 것은?"
+ },
+ {
+  "id": "s06",
+  "q": "등 뒤의 소리를 찾을 수 있을까?",
+  "clue": "제자리에서 뒤쪽의 소리를 살펴봐. 안전한 곳에서 고개만 돌려도 좋아.",
+  "feel": "보이지 않을 때는 소리로 무엇을 짐작할 수 있을까?"
+ },
+ {
+  "id": "s07",
+  "q": "위쪽이나 아래쪽에 숨은 소리가 있을까?",
+  "clue": "천장, 바닥 주변의 소리에 주의를 기울여 봐.",
+  "feel": "소리의 높이를 어떻게 알아차렸니?"
+ },
+ {
+  "id": "s08",
+  "q": "두 방향의 소리를 동시에 찾아라!",
+  "clue": "서로 다른 방향에서 들리는 소리를 하나씩 찾아봐.",
+  "feel": "어떤 소리가 더 먼저 귀에 들어왔니?"
+ },
+ {
+  "id": "s09",
+  "q": "사람이 만들어 내는 소리를 찾아라!",
+  "clue": "발걸음, 연필, 문 여는 소리처럼 사람의 행동에서 난 소리를 찾아봐.",
+  "feel": "그 소리를 만든 사람의 행동은 주변에 어떤 영향을 주었을까?"
+ },
+ {
+  "id": "s10",
+  "q": "나 자신이 내는 소리는 어떤 소리일까?",
+  "clue": "자연스러운 숨소리, 옷자락, 손 움직임을 가만히 느껴 봐.",
+  "feel": "나도 이 공간의 소리를 만들고 있다는 생각이 드니?"
+ },
+ {
+  "id": "s11",
+  "q": "사람이 아닌 생명이 내는 소리가 있을까?",
+  "clue": "새, 곤충, 반려동물 등 실제 들리는 생명의 소리를 찾아봐. 없다면 없다고 기록해도 돼.",
+  "feel": "그 생명은 어디에서 무엇을 하고 있을까? 직접 들은 것과 짐작을 나누어 봐."
+ },
+ {
+  "id": "s12",
+  "q": "바람이 지나가는 소리를 찾아라!",
+  "clue": "바람 소리나 바람에 흔들리는 것이 내는 소리를 살펴봐.",
+  "feel": "바람은 주변의 무엇과 만나 소리를 냈을까?"
+ },
+ {
+  "id": "s13",
+  "q": "물과 관련된 소리가 들릴까?",
+  "clue": "빗방울, 흐르는 물, 물방울 같은 소리를 찾아봐. 없다면 다른 자연의 소리를 골라.",
+  "feel": "그 소리를 만든 물은 어디에서 어디로 움직일까?"
+ },
+ {
+  "id": "s14",
+  "q": "사물에서 나는 소리를 찾아라!",
+  "clue": "종이, 의자, 시계처럼 물건이 내는 소리에 귀를 기울여 봐.",
+  "feel": "그 소리는 사물이 어떻게 쓰이는지 알려 주니?"
+ },
+ {
+  "id": "s15",
+  "q": "기계가 내는 소리는 어떤 소리일까?",
+  "clue": "멀리서 들리는 차, 환풍기, 컴퓨터 같은 기계 소리를 찾아봐.",
+  "feel": "그 기계가 있는 덕분에 무엇이 가능할까? 소리는 어떤 느낌이니?"
+ },
+ {
+  "id": "s16",
+  "q": "반복되는 소리의 리듬을 잡아라!",
+  "clue": "일정하게 되풀이되는 소리를 찾아 몇 번 반복되는지 들어 봐.",
+  "feel": "그 리듬을 말이나 글자로 옮기면 어떻게 될까?"
+ },
+ {
+  "id": "s17",
+  "q": "한 번만 들리는 소리를 포착해 봐!",
+  "clue": "짧게 나타났다 사라지는 소리를 기다려 봐.",
+  "feel": "그 소리가 사라진 뒤 무엇이 달라졌니?"
+ },
+ {
+  "id": "s18",
+  "q": "오랫동안 이어지는 소리를 찾아라!",
+  "clue": "끊이지 않고 이어지는 소리가 있는지 들어 봐.",
+  "feel": "처음에는 알아차렸니, 아니면 듣다 보니 알아차렸니?"
+ },
+ {
+  "id": "s19",
+  "q": "점점 가까워지는 소리가 있을까?",
+  "clue": "소리의 크기나 방향이 달라지는지 살펴봐.",
+  "feel": "어떤 존재가 어떻게 움직이고 있을지 짐작해 봐."
+ },
+ {
+  "id": "s20",
+  "q": "점점 멀어지는 소리를 찾아라!",
+  "clue": "처음보다 작아지거나 멀어지는 소리에 귀를 기울여 봐.",
+  "feel": "소리가 멀어지는 모습을 상상하면 어떤 장면이 떠오르니?"
+ },
+ {
+  "id": "s21",
+  "q": "갑자기 커지거나 작아지는 소리는?",
+  "clue": "소리의 크기가 변하는 순간을 지켜보자.",
+  "feel": "그 변화가 내 몸이나 마음을 어떻게 움직였니?"
+ },
+ {
+  "id": "s22",
+  "q": "높은 소리와 낮은 소리를 비교해 봐!",
+  "clue": "음이 높게 느껴지는 소리와 낮게 느껴지는 소리를 찾아봐.",
+  "feel": "두 소리의 느낌은 어떻게 다르니?"
+ },
+ {
+  "id": "s23",
+  "q": "부드러운 소리와 거친 소리를 찾아라!",
+  "clue": "사각사각, 스르륵, 덜컹 같은 느낌의 차이를 들어 봐.",
+  "feel": "소리의 느낌을 만졌을 때의 촉감에 비유해 보면?"
+ },
+ {
+  "id": "s24",
+  "q": "소리를 흉내 내는 말을 만들어 봐!",
+  "clue": "한 소리를 골라 내 목소리로 말하지 않고 머릿속에서 흉내 내 봐.",
+  "feel": "기존에 없는 새로운 의성어로 표현할 수 있을까?"
+ },
+ {
+  "id": "s25",
+  "q": "평소 들었지만 이름을 몰랐던 소리는?",
+  "clue": "익숙하지만 정확히 어디서 나는지 모르는 소리를 찾아봐.",
+  "feel": "어떤 단서로 소리의 주인을 알아낼 수 있을까?"
+ },
+ {
+  "id": "s26",
+  "q": "지금 가장 마음이 편해지는 소리는 무엇일까?",
+  "clue": "여러 소리 중 마음이 차분해지는 소리를 골라 봐.",
+  "feel": "무엇 때문에 편안하게 느껴졌을까?"
+ },
+ {
+  "id": "s27",
+  "q": "궁금하거나 낯설게 느껴지는 소리를 찾아라!",
+  "clue": "늘 듣던 것과 다르게 느껴지는 소리를 찾아봐. 위험한 곳으로 가지 않아도 돼.",
+  "feel": "그 소리를 들으니 어떤 질문이 생기니?"
+ },
+ {
+  "id": "s28",
+  "q": "소리와 소리 사이의 고요함을 찾아라!",
+  "clue": "소리가 잠깐 멈추는 틈을 가만히 기다려 봐.",
+  "feel": "고요해진 순간에 오히려 새롭게 들린 것이 있니?"
+ },
+ {
+  "id": "s29",
+  "q": "서로 어울리는 두 소리를 찾아라!",
+  "clue": "사람의 소리와 자연의 소리, 또는 서로 다른 사물의 소리에 함께 귀를 기울여 봐.",
+  "feel": "두 소리는 어떻게 하나의 장면을 만들었을까?"
+ },
+ {
+  "id": "s30",
+  "q": "이 공간의 소리 풍경을 한 장면으로 담아 봐!",
+  "clue": "가까운 소리, 먼 소리, 작은 소리 중 가능한 것을 하나씩 찾아 지도에 표시해 봐.",
+  "feel": "이 소리들이 모두 사라진다면 이 장소는 어떻게 느껴질까?"
+ }
+];
+const soundDirections=[
+ {id:"fl",label:"왼쪽 앞",icon:"↖"},{id:"f",label:"앞",icon:"↑"},{id:"fr",label:"오른쪽 앞",icon:"↗"},
+ {id:"l",label:"왼쪽",icon:"←"},{id:"c",label:"내 주변",icon:"◎"},{id:"r",label:"오른쪽",icon:"→"},
+ {id:"bl",label:"왼쪽 뒤",icon:"↙"},{id:"b",label:"뒤",icon:"↓"},{id:"br",label:"오른쪽 뒤",icon:"↘"},
+ {id:"up",label:"위",icon:"⬆"},{id:"down",label:"아래",icon:"⬇"},{id:"unknown",label:"잘 모르겠어",icon:"?"}
+];
+let activeSound=null,soundDeck=[],soundLast=null,soundCaptures=[];
+function questionById(id){return noticeQuestions.find(q=>q.id===id)||soundQuestions.find(q=>q.id===id)}
+function drawSound(){
+ if(!soundDeck.length){soundDeck=[...soundQuestions];for(let i=soundDeck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[soundDeck[i],soundDeck[j]]=[soundDeck[j],soundDeck[i]]}if(soundDeck[0].id===soundLast){[soundDeck[0],soundDeck[1]]=[soundDeck[1],soundDeck[0]]}}
+ showSoundQuestion(soundDeck.shift().id);
+}
+function showSoundQuestion(id){
+ const q=soundQuestions.find(x=>x.id===id);if(!q)return;
+ activeSound=q;soundLast=q.id;soundDeck=soundDeck.filter(x=>x.id!==q.id);
+ $("soundQuestion").textContent=q.q;$("soundClue").textContent=q.clue;
+ renderActivitySteps([["소리 포착 · 1분","실제 주변을 둘러보고 위의 지도에 들린 방향을 눌러 표시해 봐."],["소리와 마음 이어 보기 · 1분",q.feel],["소리 풍경 쓰기 · 3분","어디에서 어떤 소리가 났는지, 함께 떠오른 느낌이나 생각을 네 말로 써 봐."]]);
+ $("example").textContent="내 왼쪽에서 의자가 드르륵 밀리고, 멀리서 새소리가 났다. 가만히 듣고 보니 내가 있는 교실과 바깥세상이 소리로 이어져 있는 듯했다.";$("exampleBox").open=false;
+}
+function renderSoundMap(){
+ const grid=$("soundRadar");grid.replaceChildren();
+ for(const d of soundDirections){
+  const count=soundCaptures.filter(c=>c.direction===d.id).length;
+  const b=document.createElement("button");b.type="button";b.className="sound-cell"+(d.id==="c"?" center":"")+(count?" has-sound":"");b.setAttribute("aria-label",d.label+" 방향에 소리 포착"+(count?" ("+count+"개)": ""));
+  b.innerHTML='<span class="dir-icon" aria-hidden="true">'+d.icon+'</span><span>'+d.label+'</span>'+(count?'<span class="sound-bubble">'+count+'</span>':'');
+  b.onclick=()=>captureSound(d.id);grid.append(b)
+ }
+ $("soundCount").textContent=soundCaptures.length+"개 포착";$("undoSound").disabled=!soundCaptures.length;
+ $("soundCaptured").replaceChildren();for(const capture of soundCaptures){
+ const d=soundDirections.find(x=>x.id===capture.direction);if(!d)continue;
+ const tag=document.createElement("span");tag.className="sound-tag";tag.textContent="🎵 "+d.label+" · "+(capture.name||"소리");$("soundCaptured").append(tag)
+ }
+}
+function captureSound(direction){
+ if(!soundDirections.some(d=>d.id===direction)||soundCaptures.length>=20){toast("20개면 충분해! 이제 글로 남겨 보자.");return}
+ soundCaptures.push({direction,name:$("soundName").value.trim().slice(0,30)});$("soundName").value="";renderSoundMap();
+}
+function captureSummary(captures){
+ if(!Array.isArray(captures)||!captures.length)return "";
+ return captures.map(c=>{const d=soundDirections.find(x=>x.id===c.direction);return (d?.label||"방향 미상")+(c.name?" · "+c.name:" · 소리")}).join(" / ");
+}
+
+const categories={observe:"응시하기",express:"표현하기",structure:"글의 구조"};
+const $=id=>document.getElementById(id);
+const key="eco-writing-space-v1";let entries=[],activeFilter="all",activeActivity=null,editId=null,originalText="",toastTimer;
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+try{const stored=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(stored))entries=stored.filter(e=>e&&typeof e.text==="string"&&typeof e.id==="string"&&activities.some(a=>a.id===e.activityId));}catch(e){}
+function persist(next){try{localStorage.setItem(key,JSON.stringify(next));entries=next;return true}catch(e){return false}}
+function renderCards(){const grid=$("cards");grid.replaceChildren();const filtered=activities.filter(a=>activeFilter==="all"||a.cat===activeFilter);for(const a of filtered){const done=entries.some(e=>e.activityId===a.id&&e.date===today());const btn=document.createElement("button");btn.type="button";btn.className="activity";btn.dataset.activity=a.id;btn.innerHTML='<div class="card-top '+a.cat+'"><span class="cat">'+categories[a.cat]+'</span><span class="card-icon" aria-hidden="true">'+a.icon+'</span></div><div class="card-body"><div class="card-title">'+a.title+'</div><p class="card-description">'+a.desc+'</p><div class="card-footer"><span class="'+(done?'completed':'')+'">'+(done?'✓ 오늘 작성함':'약 5분')+'</span><span class="card-go">탐험하기 →</span></div></div>';btn.addEventListener("click",()=>openActivity(a.id));grid.append(btn)}$("progress").textContent="🌱 오늘 "+entries.filter(e=>e.date===today()).length+"편";renderStickers()}
+function showView(view){const home=view==="home";$("home").hidden=!home;$("journal").hidden=home;$("homeTab").classList.toggle("current",home);$("journalTab").classList.toggle("current",!home);for(const btn of [$("homeTab"),$("journalTab")])btn.removeAttribute("aria-current");$(home?"homeTab":"journalTab").setAttribute("aria-current","page");if(!home)renderEntries();window.scrollTo({top:0,behavior:"instant"})}
+function renderEntries(){const box=$("entries");box.replaceChildren();$("exportBtn").disabled=entries.length===0;if(!entries.length){const empty=document.createElement("div");empty.className="empty";empty.innerHTML='<span aria-hidden="true">🌱</span><h2>아직 글이 없어요.</h2><p>첫 번째 작은 발견을 글로 남겨 봐!</p><button class="main-btn">활동 카드 고르기 →</button>';empty.querySelector("button").onclick=()=>showView("home");box.append(empty);return}
+for(const e of [...entries].sort((a,b)=>(b.updated||"").localeCompare(a.updated||""))){const a=activities.find(x=>x.id===e.activityId);const article=document.createElement("article");article.className="entry";const top=document.createElement("div");top.className="entry-top";const heading=document.createElement("h2");heading.textContent=a.icon+" "+a.title;const time=document.createElement("time");time.textContent=e.date||"";top.append(heading,time);const p=document.createElement("p");p.textContent=e.text;const actions=document.createElement("div");actions.className="entry-actions";const edit=document.createElement("button");edit.className="small-btn";edit.textContent="다시 쓰기";edit.onclick=()=>openActivity(a.id,e.id);const del=document.createElement("button");del.className="small-btn danger";del.textContent="삭제";del.onclick=()=>{if(confirm("이 글을 정말 지울까?")){if(persist(entries.filter(x=>x.id!==e.id))){renderEntries();renderCards();toast("글을 지웠어.")}else toast("글을 지우지 못했어.")}};actions.append(edit,del);const question=questionById(e.questionId);article.append(top);if(question){const qp=document.createElement("div");qp.className="notice-meta";qp.textContent="응시 질문: "+question.q;article.append(qp)}if(e.activityId==="sound"&&captureSummary(e.captures)){const cp=document.createElement("div");cp.className="notice-meta";cp.textContent="포착한 소리: "+captureSummary(e.captures);article.append(cp)}article.append(p,actions);box.append(article)}}
+function openActivity(id,existingId=null,noticeId=null,lens=null){
+ activeActivity=activities.find(a=>a.id===id);editId=existingId;const a=activeActivity;const existing=existingId?entries.find(e=>e.id===existingId):null;
+ $("dialogHead").className="dialog-head "+a.cat;$("dialogCat").textContent=categories[a.cat]+" · 약 5분";$("dialogTitle").textContent=a.icon+" "+a.title;
+ const isNotice=a.id==="notice",isSound=a.id==="sound";$("noticePicker").hidden=!isNotice;$("soundGame").hidden=!isSound;$("prompt").hidden=isSound;$("prompt").classList.toggle("notice-question",isNotice);activeNotice=null;activeSound=null;soundCaptures=[];const reminder=$("lensReminder");reminder.hidden=!lens;reminder.textContent=lens?lens.icon+" "+lens.title+" · "+lens.question:"";
+ if(isNotice){const day=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000);const q=noticeQuestions.find(x=>x.id===(existing?.questionId||noticeId))||noticeQuestions[day%noticeQuestions.length];showNoticeQuestion(q.id)}
+ else if(isSound){
+ const requested=soundQuestions.find(x=>x.id===(existing?.questionId||noticeId));if(requested)showSoundQuestion(requested.id);else drawSound();
+ soundCaptures=Array.isArray(existing?.captures)?existing.captures.filter(c=>c&&typeof c.name==="string"&&soundDirections.some(d=>d.id===c.direction)).slice(0,20):[];$("soundName").value="";renderSoundMap()
+ }
+ else{$("prompt").textContent=a.prompt;renderActivitySteps(a.steps);$("example").textContent=a.example;$("exampleBox").open=false}
+ originalText=existing?.text||"";$("writing").value=originalText;$("status").textContent="";updateCount();$("activityDialog").showModal();$("activityDialog").scrollTop=0;document.body.style.overflow="hidden"
+}
+
+function updateCount(){$("count").textContent=[...$("writing").value].length+"자"}
+function tryClose(){if($("writing").value!==originalText&&!confirm("아직 저장하지 않았어. 이대로 나갈까?"))return;$("activityDialog").close()}
+function save(){const text=$("writing").value.trim();if(!text){$("status").textContent="한 문장이라도 적어 볼까?";$("writing").focus();return}const firstDiscovery=!entries.some(e=>e.activityId===activeActivity.id);const now=new Date().toISOString();let next;const questionId=activeNotice?.id||activeSound?.id||null;const captures=activeSound?soundCaptures.map(c=>({...c})):undefined;if(editId){next=entries.map(e=>e.id===editId?{...e,text,updated:now,questionId,captures}:e)}else{next=[...entries,{id:(globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random()),activityId:activeActivity.id,date:today(),updated:now,text,questionId,captures}]}
+if(!persist(next)){$("status").textContent="이 브라우저에서 글을 저장할 수 없어. 글을 복사해서 따로 보관해 줘.";return}originalText=$("writing").value;$("activityDialog").close();renderCards();if(!$("journal").hidden)renderEntries();toast(firstDiscovery?discoveryStickers[activeActivity.id].icon+" 발견 스티커가 생겼어!":"🌿 오늘의 발견을 간직했어!")}
+function toast(msg){clearTimeout(toastTimer);$("toast").textContent=msg;$("toast").hidden=false;toastTimer=setTimeout(()=>$("toast").hidden=true,2800)}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;activeFilter=b.dataset.filter;for(const btn of $("filters").querySelectorAll("button")){const isActive=btn===b;btn.classList.toggle("active",isActive);btn.setAttribute("aria-pressed",String(isActive))}renderCards()});
+$("daily").onclick=()=>{const day=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000);const available=activities.filter(a=>!entries.some(e=>e.activityId===a.id&&e.date===today()));openActivity((available.length?available[day%available.length]:activities[day%activities.length]).id)};
+$("brand").onclick=$("homeTab").onclick=()=>showView("home");$("journalTab").onclick=()=>showView("journal");
+$("writing").addEventListener("input",updateCount);$("closeDialog").onclick=$("cancelBtn").onclick=tryClose;$("saveBtn").onclick=save;
+$("activityDialog").addEventListener("cancel",e=>{e.preventDefault();tryClose()});$("activityDialog").addEventListener("close",()=>document.body.style.overflow="");
+$("exportBtn").onclick=()=>{if(!entries.length)return;const text=entries.map(e=>{const a=activities.find(x=>x.id===e.activityId);const question=questionById(e.questionId);return e.date+" | "+a.title+"\n"+(question?"응시 질문: "+question.q+"\n":"")+(captureSummary(e.captures)?"포착한 소리: "+captureSummary(e.captures)+"\n":"")+e.text}).join("\n\n────────────────\n\n");const url=URL.createObjectURL(new Blob(["\ufeff생태적 글쓰기 공간 · 내 글 모음\n\n"+text],{type:"text/plain;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="나의_생태적_글쓰기_"+today()+".txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+// 아주 짧은 발견이 실제 글쓰기 활동으로 이어지는 비밀 씨앗 놀이
+const seedMissions=[
+ {activityId:"notice",noticeId:"l1",icon:"🍃",mission:"초록색 물건 하나 찾기!",tip:"그것을 10초간 바라봐. 어떤 모양이나 무늬가 보이니?"},
+ {activityId:"notice",noticeId:"n1",icon:"🔍",mission:"아주 작은 무늬 하나 발견하기!",tip:"옷, 책상, 나뭇잎을 가까이 보자. 평소 놓쳤던 무늬가 있니?"},
+ {activityId:"sound",noticeId:"s01",icon:"👂",mission:"지금 가장 작은 소리 찾아내기!",tip:"10초 동안 조용히 귀를 기울여 봐. 어디에서 나는 소리일까?"},
+ {activityId:"sound",noticeId:"s08",icon:"🎵",mission:"서로 다른 소리 두 개 듣기!",tip:"가까운 소리와 먼 소리를 찾아보자. 어떤 소리가 더 마음에 드니?"},
+ {activityId:"compare",icon:"☁️",mission:"눈앞의 물건이 뭘 닮았는지 찾기!",tip:"가까운 것 하나를 골라 모양이나 느낌이 누구를 닮았는지 떠올려 봐."},
+ {activityId:"voice",icon:"💬",mission:"물건 하나에게 목소리 선물하기!",tip:"책상, 신발, 나무가 말을 한다면 지금 뭐라고 할까?"},
+ {activityId:"sequence",icon:"🐾",mission:"10초 전의 나 떠올리기!",tip:"조금 전부터 지금까지 무슨 일이 있었는지 머릿속으로 다시 재생해 봐."},
+ {activityId:"why",icon:"❓",mission:"주변에서 궁금한 것 하나 찾기!",tip:"왜 저런 모양일까? 왜 저기에 있을까? 작은 질문을 만들어 봐."}
+];
+let seedDeck=[],selectedSeed=null;
+function resetSeeds(){
+  const pool=[...seedMissions];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  seedDeck=pool.slice(0,3);selectedSeed=null;$("seedPick").hidden=false;$("seedReveal").hidden=true;
+}
+function revealSeed(index){
+  if(selectedSeed||!seedDeck[index])return;
+  selectedSeed=seedDeck[index];$("seedIcon").textContent=selectedSeed.icon;$("seedMission").textContent=selectedSeed.mission;$("seedTip").textContent=selectedSeed.tip;
+  $("seedPick").hidden=true;$("seedReveal").hidden=false;$("seedStart").focus();
+}
+$("seedPlay").onclick=()=>{resetSeeds();$("seedDialog").showModal();document.body.style.overflow="hidden"};
+$("seedPick").addEventListener("click",ev=>{const btn=ev.target.closest("button[data-seed]");if(btn)revealSeed(Number(btn.dataset.seed))});
+$("closeSeed").onclick=()=>$("seedDialog").close();
+$("seedAgain").onclick=()=>{resetSeeds();$("seedPick").querySelector("button").focus()};
+$("seedStart").onclick=()=>{if(!selectedSeed)return;const id=selectedSeed.activityId;const noticeId=selectedSeed.noticeId||null;$("seedDialog").close();openActivity(id,null,noticeId)};
+$("seedDialog").addEventListener("close",()=>{if(!$("activityDialog").open)document.body.style.overflow=""});
+
+
+for(const group of noticeGroups){const option=document.createElement("option");option.value=group.id;option.textContent=group.label;$("noticeTopic").append(option)}
+$("noticeTopic").onchange=()=>{const group=noticeQuestions.filter(q=>q.group===$("noticeTopic").value);if(group.length)showNoticeQuestion(group[0].id)};
+$("noticeNext").onclick=()=>{if(!activeNotice)return;const group=noticeQuestions.filter(q=>q.group===activeNotice.group);const i=group.findIndex(q=>q.id===activeNotice.id);showNoticeQuestion(group[(i+1)%group.length].id)};
+
+$("soundNext").onclick=drawSound;
+$("undoSound").onclick=()=>{if(soundCaptures.length){soundCaptures.pop();renderSoundMap()}};
+// 발견 렌즈: 새로운 관점에서 현실 공간을 바라보는 짧은 초대
+const discoveryLenses=[
+ {
+  "icon": "🐜",
+  "title": "개미의 눈",
+  "question": "세상을 손톱만큼 작아진 몸으로 본다면? 발밑에서 놓친 작은 세상을 찾아봐.",
+  "activityId": "notice",
+  "questionId": "l1"
+ },
+ {
+  "icon": "🛸",
+  "title": "지구에 처음 온 여행자",
+  "question": "지구의 평범한 물건 하나가 낯선 발명품처럼 보인다면? 무엇에 쓰일까?",
+  "activityId": "notice",
+  "questionId": "n1"
+ },
+ {
+  "icon": "🧵",
+  "title": "보이지 않는 연결",
+  "question": "서로 상관없어 보이는 두 존재 사이에 보이지 않는 실을 찾아봐.",
+  "activityId": "notice",
+  "questionId": "r1"
+ },
+ {
+  "icon": "🔍",
+  "title": "비밀 손길 탐정",
+  "question": "눈앞의 익숙한 장소에 누군가의 수고가 숨어 있을까? 작은 단서를 찾아봐.",
+  "activityId": "notice",
+  "questionId": "p3"
+ },
+ {
+  "icon": "🌬️",
+  "title": "바람의 길",
+  "question": "바람은 어디를 지나 무엇을 흔들고 있을까? 눈에 보이지 않는 길을 따라가 봐.",
+  "activityId": "notice",
+  "questionId": "n2"
+ },
+ {
+  "icon": "⏳",
+  "title": "시간 여행자의 눈",
+  "question": "이 물건은 어제와 오늘 중 무엇이 달라졌을까? 앞으로의 모습도 상상해 봐.",
+  "activityId": "notice",
+  "questionId": "t1"
+ },
+ {
+  "icon": "👂",
+  "title": "소리 탐정",
+  "question": "눈에 보이지 않는 소리 하나가 어디에서 오는지 단서를 모아 봐.",
+  "activityId": "sound",
+  "questionId": "s01"
+ },
+ {
+  "icon": "🤫",
+  "title": "고요함 탐험가",
+  "question": "잠깐 조용해졌을 때, 아주 희미한 소리가 모습을 드러낼까?",
+  "activityId": "sound",
+  "questionId": "s28"
+ },
+ {
+  "icon": "☁️",
+  "title": "닮은꼴 수집가",
+  "question": "하늘, 책상, 내 가방을 처음 보는 것처럼 살펴봐. 무엇을 닮았을까?",
+  "activityId": "compare",
+  "questionId": null
+ },
+ {
+  "icon": "🌳",
+  "title": "나무의 친구",
+  "question": "말 없는 존재가 너에게 이야기할 수 있다면 오늘 무슨 말을 할까?",
+  "activityId": "voice",
+  "questionId": null
+ },
+ {
+  "icon": "🎬",
+  "title": "하루의 영화감독",
+  "question": "오늘의 평범한 순간을 영화의 세 장면으로 담아 봐.",
+  "activityId": "sequence",
+  "questionId": null
+ },
+ {
+  "icon": "❓",
+  "title": "물음표 수집가",
+  "question": "늘 보던 것에 '왜?'를 붙여 보면 어떤 궁금증이 피어날까?",
+  "activityId": "why",
+  "questionId": null
+ }
+];
+let activeLens=null,lensBag=[],lensLast=null;
+function drawLens(animate=true){
+ if(!lensBag.length){lensBag=[...discoveryLenses];for(let i=lensBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[lensBag[i],lensBag[j]]=[lensBag[j],lensBag[i]]}if(lensBag[0].title===lensLast){[lensBag[0],lensBag[1]]=[lensBag[1],lensBag[0]]}}
+ activeLens=lensBag.shift();lensLast=activeLens.title;
+ $("lensIcon").textContent=activeLens.icon;$("lensTitle").textContent=activeLens.title;$("lensQuestion").textContent=activeLens.question;
+ if(animate){const w=$("lensWindow");w.classList.remove("flash");void w.offsetWidth;w.classList.add("flash")}
+}
+const discoveryStickers={
+ notice:{icon:"🔎",name:"작은 발견"},sound:{icon:"🎧",name:"소리 조각"},compare:{icon:"☁️",name:"닮은꼴"},voice:{icon:"💌",name:"다른 목소리"},sequence:{icon:"🎞️",name:"하루의 장면"},why:{icon:"🔑",name:"궁금증의 열쇠"}
+};
+function renderStickers(){
+ const box=$("stickerRow");box.replaceChildren();
+ const found=Object.keys(discoveryStickers).filter(id=>entries.some(e=>e.activityId===id));
+ if(!found.length){const empty=document.createElement("span");empty.className="sticker-empty";empty.textContent="🌱";empty.setAttribute("aria-label","첫 발견을 기다려");box.append(empty);$("stickerMessage").textContent="발견을 글로 남기면 작은 스티커가 생겨.";return}
+ for(const id of found){const sticker=discoveryStickers[id];const item=document.createElement("span");item.className="discovery-sticker";item.textContent=sticker.icon;item.title=sticker.name;item.setAttribute("aria-label",sticker.name);box.append(item)}
+ $("stickerMessage").textContent="네가 세상을 다르게 바라본 순간들이야.";
+}
+$("lensSwitch").onclick=()=>drawLens();
+$("lensStart").onclick=()=>{if(activeLens)openActivity(activeLens.activityId,null,activeLens.questionId,activeLens)};
+drawLens(false);
+
+renderCards();
+</script>
+</body>
+</html>
